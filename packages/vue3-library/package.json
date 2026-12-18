@@ -1,0 +1,37 @@
+{
+  "name": "vue3-library",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/vue3-library.js",
+  "module": "./dist/vue3-library.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/vue3-library.js"
+    },
+    "./style.css": "./dist/vue3-library.css"
+  },
+  "scripts": {
+    "build": "npm run clean && npm run build:lib && npm run build:types",
+    "build:lib": "vite build",
+    "build:types": "vue-tsc -p tsconfig.build.json --outDir dist/.types && api-extractor run --local && rm -rf dist/.types",
+    "webstorm:types": "cp index.d.ts dist/index.d.ts",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "@microsoft/api-extractor": "7.58.9",
+    "@vitejs/plugin-vue": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vue": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "vue3-types-webstorm",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "build": "nx run-many -t build"
+  },
+  "devDependencies": {
+    "nx": "^24.1.0"
+  },
+  "engines": {
+    "pnpm": "11.3.0"
+  }
+}
